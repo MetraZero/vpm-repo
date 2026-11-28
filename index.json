@@ -339,6 +339,29 @@
           "zipSHA256": "2b7c65c2ae6bd9b5ddf9f0305a1124b93d60bc462624a272e537c55e1e50ed5a"
         }
       }
+    },
+    "com.metlab.ava.avatarcopy": {
+      "versions": {
+        "1.0.0": {
+          "name": "com.metlab.ava.avatarcopy",
+          "displayName": "アバター専用コピーをつくるやつ",
+          "version": "1.0.0",
+          "unity": "2022.3",
+          "description": "素体や衣装の Prefab とマテリアルをアバター専用にまとめて複製し、参照を自動で差し替えるエディタ拡張。",
+          "author": {
+            "name": "MetraZero",
+            "url": "https://github.com/MetraZero"
+          },
+          "license": "MIT",
+          "documentationUrl": "https://github.com/MetraZero/Metlab-AVA/blob/main/Packages/com.metlab.ava.avatarcopy/README.md",
+          "changelogUrl": "https://github.com/MetraZero/Metlab-AVA/blob/main/Packages/com.metlab.ava.avatarcopy/CHANGELOG.md",
+          "vpmDependencies": {
+            "com.vrchat.avatars": ">=3.7.0"
+          },
+          "url": "https://github.com/MetraZero/Metlab-AVA/releases/download/com.metlab.ava.avatarcopy-v1.0.0/com.metlab.ava.avatarcopy-1.0.0.zip",
+          "zipSHA256": "1fc96d5a15d202db3f3799d3826d53c636e4bb9d92a05986d06bb202a471a41e"
+        }
+      }
     }
   }
 }
