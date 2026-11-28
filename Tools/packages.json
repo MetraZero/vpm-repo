@@ -54,9 +54,9 @@
         "- 初期状態でONにするアイテムの指定",
         "- 「これがONのときは隠す」「全部OFFなら自動で表示」などの条件",
         "- 着用時に素体のブレンドシェイプを変える／消す（服の突き抜け対策）",
-        "- コーディネイト（1ボタンで複数のトグルをまとめて切り替え）",
-        "- メニューアイコンの設定、パラメータ使用量の確認",
-        "- 設定をテンプレートとして保存し、別のアバターで読み込む",
+        "- コーディネイト（1ボタンで複数のトグルをまとめて切り替え。アイテムごとにON／OFF／そのままを指定可能）",
+        "- メニューアイコンの設定、パラメータ使用量の確認、EditorOnly等で存在しない対象の自動チェック",
+        "- 設定をテンプレートとして保存し、別のアバターで読み込む（階層パスから自動で再紐づけ）",
         "",
         "## 使い方",
         "",
@@ -99,6 +99,44 @@
         "6. 「元データに戻す」でいつでも編集前に戻せる",
         "",
         "保存したファイルは `Assets/MetlabGenerated/房を選んで髪色をかえるやつ/` に作られます。"
+      ]
+    },
+    "com.metlab.ava.avatarcopy": {
+      "displayName": "アバター専用コピーをつくるやつ",
+      "description": "素体や衣装の Prefab とマテリアルをアバター専用にまとめて複製し、参照を自動で差し替えるエディタ拡張。",
+      "repos": ["AVA"],
+      "release": "AVA",
+      "vpmDependencies": {"com.vrchat.avatars": ">=3.7.0"},
+      "menu": "Tools/Metlab/アバター専用コピーをつくるやつ",
+      "sources": [
+        {"from": "D:/Unity/Project/MetAvatars/Assets/MetAvatars_AvatarCopy", "to": "", "exclude": []}
+      ],
+      "asmdefs": [
+        {"path": "Editor/Metlab.AvatarCopy.Editor.asmdef", "name": "Metlab.AvatarCopy.Editor", "editor": true, "references": []}
+      ],
+      "replace": [
+        {"glob": "**/*.cs", "old": "namespace MetAvatars.AvatarCopy", "new": "namespace Metlab.AvatarCopy"},
+        {"glob": "Editor/AvatarCopySettings.cs", "old": "public const string FallbackAvatarRoot = \"Assets/!　マイアバター\";", "new": "public const string FallbackAvatarRoot = \"Assets/MetlabGenerated/アバター専用コピーをつくるやつ\";"}
+      ],
+      "readme": [
+        "1つのプロジェクトで複数アバターを改変するとき、同じ衣装 Prefab やマテリアルを共有したまま編集すると他のアバターまで変わってしまう問題を防ぐエディタ拡張です。",
+        "素体や衣装の Prefab とマテリアルをアバターごとの専用フォルダへまとめて複製し、Prefab 内の参照を自動で差し替えます（FBX 本体はコピーしないため容量を抑えられます）。",
+        "",
+        "## できること",
+        "",
+        "- **Prefabからコピー**：素体・衣装・髪・小物の Prefab をドラッグ＆ドロップで専用複製（そのままシーンへ自動配置も可能）",
+        "- **シーンから専用化**：すでに着せて調整済みのアバターをスキャンし、共有のままの Prefab／マテリアルを一括で専用コピー＆差し替え（Undo 対応）",
+        "- **保存先と命名ルールのカスタマイズ**：アバター親フォルダやサブフォルダ名、ファイル名の頭文字ルール（例：`I_ジャンバー`）を自由に設定可能",
+        "- **追加オプション**：必要時のみテクスチャやマテリアル切替アニメ（`.anim` / `.controller`）も一緒に複製＆差し替え",
+        "",
+        "## 使い方",
+        "",
+        "1. メニュー `Tools > Metlab > アバター専用コピーをつくるやつ` を開く",
+        "2. 「設定」タブでアバター基準フォルダ（既定：`Assets/MetlabGenerated/アバター専用コピーをつくるやつ`）や命名ルールを好みに合わせる",
+        "3. 上部バーで対象アバターを選ぶ（または「＋新規」でフォルダ作成）",
+        "4. 「Prefabからコピー」タブへ衣装などをドロップして実行、または「シーンから専用化」タブで着せ終わったアバターをスキャンして専用化する",
+        "",
+        "設定は `ProjectSettings/MET_AvatarCopySettings.json` に保存されます（Assets フォルダは汚しません）。"
       ]
     },
     "com.metlab.shortcut": {
